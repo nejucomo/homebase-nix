@@ -40,6 +40,7 @@
         sd
         tokei
         toml2json
+        watch
         which
         ;
 
