@@ -12,7 +12,7 @@ pub use self::options::Options;
 use self::template::Template;
 
 /// The hook script a template may provide, run in the new project dir after expansion
-pub const INIT_SCRIPT_PATH: &str = ".hacknow/hooks/init";
+pub const INIT_SCRIPT_PATH: &str = ".homebase/hooks/init";
 
 /// Run the `hack` subcommand
 pub fn run(opts: Options) -> yaffa::Result<()> {
