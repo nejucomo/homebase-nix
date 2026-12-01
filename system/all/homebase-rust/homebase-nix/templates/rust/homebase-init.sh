@@ -7,6 +7,7 @@ function hooks-init
   [ $# -eq 0 ] || fail "unexpect args: ${a[*]}"
 
   set -x
+  rm "$0"
   pwd
   jj git init
   jj commit -m 'initial template'
