@@ -28,7 +28,7 @@ impl yaffa::RunWith<Options> for HbApp {
         use Command::*;
 
         match opts.cmd {
-            NixDevelop { cmd } => develop::develop(&cmd),
+            NixDevelop { flake, cmd } => develop::develop(&flake, &cmd),
             Hack(opts) => hack::run(opts),
             Search { regex } => search::search(&regex),
             Shcomp { shell } => shcomp::shcomp::<Options>(shell),
@@ -48,6 +48,10 @@ struct Options {
 enum Command {
     /// Wrap 'nix develop' shell w/ some homebase love
     NixDevelop {
+        /// The flake installable whose dev shell to enter, e.g. `.#hbrust`
+        #[arg(long, default_value = ".")]
+        flake: String,
+
         /// A command (and its arguments) to run inside the shell
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         cmd: Vec<String>,

@@ -6,10 +6,10 @@ use yaffa::WrapErr as _;
 use crate::paths;
 use crate::trace::trace_command;
 
-/// Enter a `nix develop` interactive bash shell for the flake in the current
-/// directory, optionally running `cmd` in it. On success this never returns
+/// Enter a `nix develop` interactive bash shell for the `flake` installable,
+/// optionally running `cmd` in it. On success this never returns
 /// because the process is replaced via `exec`.
-pub fn develop(cmd: &[String]) -> yaffa::Result<()> {
+pub fn develop(flake: &str, cmd: &[String]) -> yaffa::Result<()> {
     let title = match cmd.first() {
         None => "nixdev".to_string(),
         Some(first) => format!("nixdev: {first}"),
@@ -20,7 +20,7 @@ pub fn develop(cmd: &[String]) -> yaffa::Result<()> {
     }
 
     let mut command = Command::new(paths::NIX);
-    command.args(["develop", ".", "--command", paths::BASH]);
+    command.args(["develop", flake, "--command", paths::BASH]);
     if let Some(rcfile) = paths::DEV_SHELL_BASHRC {
         command.args(["--rcfile", rcfile]);
     }
