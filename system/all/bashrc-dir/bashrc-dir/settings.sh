@@ -12,7 +12,7 @@ export RUSTFLAGS='-D warnings'
 # export RUSTC_WRAPPER="$(which sccache)"
 
 # Enable `homebase-nix` bash completions. This uses a `PATH` lookup rather
-# than a nix store path because `homebase-rust` already depends on
+# than a nix store path because `hbrust` already depends on
 # `bashrc-dir`, so a direct reference would be a dependency cycle:
 if command -v homebase-nix > /dev/null
 then

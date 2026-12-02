@@ -10,7 +10,7 @@ edition = "2024"
 version = "0.1.0"
 
 [workspace.metadata.crane]
-name = "homebase-rust-workspace"
+name = "hbrust-workspace"
 
 [workspace.lints.rust]
 missing_docs = "deny"
