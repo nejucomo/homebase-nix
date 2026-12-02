@@ -6,6 +6,8 @@ mod template;
 use std::path::Path;
 use std::process::Command;
 
+use yaffa::WrapErr as _;
+
 pub use self::options::Options;
 use self::template::Template;
 
@@ -36,13 +38,16 @@ fn run_init_script(dest: &Path) -> yaffa::Result<()> {
 
     if pb.is_file() {
         log::info!("in {:?} executing {:?}", dest.display(), pb.display());
-        set_executable_permissions(&pb)?;
-        let relpath = pb.strip_prefix(dest)?;
-        let mut cmd = Command::new(relpath);
+        set_executable_permissions(&pb).wrap_err_with(|| format!("path: {:?}", pb.display()))?;
+
+        let mut cmd = Command::new(pb);
         cmd.current_dir(dest);
 
         log::debug!("Running: {cmd:?}");
-        cmd.status()?.exit_ok()?;
+
+        let errinfo = format!("While running: {cmd:?}");
+        let status = cmd.status().wrap_err(errinfo.clone())?;
+        status.exit_ok().wrap_err(errinfo)?;
     } else {
         log::debug!("hook script {:?} not found.", pb.display());
     }
