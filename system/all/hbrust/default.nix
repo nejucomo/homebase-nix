@@ -20,4 +20,13 @@
         };
     })
   ];
+
+  # `nix develop .` (and thus `homebase nix-develop`) looks for
+  # `devShells.default` and, absent that, silently falls back to the build
+  # environment of `packages.default`, which lacks the `env` above:
+  perSystem =
+    { config, ... }:
+    {
+      devShells.default = config.devShells.hbrust;
+    };
 }
