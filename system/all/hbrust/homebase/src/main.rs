@@ -52,7 +52,8 @@ enum Command {
         #[arg(long, default_value = ".")]
         flake: String,
 
-        /// A command (and its arguments) to run inside the shell
+        /// A command (and its arguments) to run inside the shell; these are
+        /// joined with spaces into one bash script, as `ssh` does
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         cmd: Vec<String>,
     },
