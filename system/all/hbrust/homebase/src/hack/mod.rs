@@ -38,7 +38,7 @@ fn expand_and_init(template: Template, dest: &Path) -> yaffa::Result<()> {
 }
 
 fn run_init_script(dest: &Path) -> yaffa::Result<()> {
-    let pb = dest.join(INIT_SCRIPT_PATH);
+    let pb = dest.join(INIT_SCRIPT_PATH).canonicalize()?;
 
     if pb.is_file() {
         log::info!("in {:?} executing {:?}", dest.display(), pb.display());
