@@ -7,18 +7,26 @@ function hooks-init
   [ $# -eq 0 ] || fail "unexpect args: ${a[*]}"
 
   set -x
+  rm "$0"
   pwd
   jj git init
   jj commit -m 'initial template'
   
-  commit-script-outcome 'ambient cargo build' \
+  describe-script-outcome 'ambient cargo build' \
     'cargo build && cargo test && cargo doc'
+
+  jj new
   
-  commit-script-outcome 'nix build' \
+  describe-script-outcome 'nix build' \
     'nix build -L'
+
+  jj new 'root()+' '@'
+  jj bookmark set 'hacknow-initialization' -r '@'
+  jj commit -m 'merge init script steps'
+  jj log -r '::' --summary
 }
 
-function commit-script-outcome
+function describe-script-outcome
 {
   local -
   set +x
@@ -34,7 +42,6 @@ function commit-script-outcome
   ) 2>&1 | tee "$msgfile"
 
   cat "$msgfile" | jj describe --stdin
-  jj new
   rm "$msgfile"
 }
 

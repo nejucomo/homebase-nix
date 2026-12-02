@@ -11,9 +11,9 @@ use regex::{Captures, Regex};
 use yaffa::{WrapErr as _, format_err};
 
 static EXPANSION_TAG: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r#"HACKNOW\{NAME(_UNDERS)?\}"#).unwrap());
+    LazyLock::new(|| Regex::new(r#"HBTMPL\{NAME(_UNDERS)?\}"#).unwrap());
 
-const TEMPLATE_SUFFIX: &str = ".hacknow-template";
+const TEMPLATE_SUFFIX: &str = ".homebase-template";
 const TEMPLATES: Dir<'_> = include_dir!("$CARGO_MANIFEST_DIR/templates");
 
 /// A template for a given project type

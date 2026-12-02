@@ -1,7 +1,7 @@
 [workspace]
 resolver = "3"
 members = [
-  "HACKNOW{NAME}",
+  "HBTMPL{NAME}",
 ]
 
 [workspace.package]
@@ -9,7 +9,7 @@ edition = "2024"
 version = "0.1.0"
 
 [workspace.metadata.crane]
-name = "HACKNOW{NAME}-workspace"
+name = "HBTMPL{NAME}-workspace"
 
 [workspace.lints.rust]
 missing_docs = "deny"

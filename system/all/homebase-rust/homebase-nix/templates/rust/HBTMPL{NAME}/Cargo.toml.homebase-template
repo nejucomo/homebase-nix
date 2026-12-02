@@ -1,5 +1,5 @@
 [package]
-name = "HACKNOW{NAME}"
+name = "HBTMPL{NAME}"
 version = "0.1.0"
 edition.workspace = true
 
