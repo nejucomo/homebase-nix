@@ -1,6 +1,6 @@
 //! Shell completion script generation, via [clap_complete].
 //!
-//! Intended usage: `eval "$(homebase-nix shcomp)"`
+//! Intended usage: `eval "$(homebase shcomp)"`
 
 use std::path::Path;
 
@@ -24,7 +24,7 @@ pub fn shcomp<C: clap::CommandFactory>(shell: Option<Shell>) -> yaffa::Result<()
 
 /// Detect the shell of our parent process.
 ///
-/// Within `eval "$(homebase-nix shcomp)"` the parent is the (forked) shell
+/// Within `eval "$(homebase shcomp)"` the parent is the (forked) shell
 /// running the command substitution.
 fn detect_parent_shell() -> yaffa::Result<Shell> {
     let ppid = Pid::from_u32(std::os::unix::process::parent_id());

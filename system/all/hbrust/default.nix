@@ -5,7 +5,7 @@
       name = "hbrust";
       src = ./.;
 
-      # Baked into the binaries via `env!` (see `homebase-nix/src/paths.rs`):
+      # Baked into the binaries via `env!` (see `homebase/src/paths.rs`):
       env =
         { config, ... }:
         let

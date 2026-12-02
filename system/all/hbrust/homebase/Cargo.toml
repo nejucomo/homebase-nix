@@ -1,6 +1,6 @@
 [package]
-name = "homebase-nix"
-description = "Everything for homebase-nix."
+name = "homebase"
+description = "Everything for homebase."
 edition.workspace = true
 version.workspace = true
 

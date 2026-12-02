@@ -2,7 +2,7 @@
 resolver = "3"
 members = [
   "claude-trust-dir",
-  "homebase-nix",
+  "homebase",
 ]
 
 [workspace.package]
