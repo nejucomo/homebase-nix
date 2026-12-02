@@ -1,4 +1,4 @@
-//! Everything for homebase-nix.
+//! Everything for homebase.
 #![feature(exit_status_error)]
 
 mod develop;
@@ -28,7 +28,7 @@ impl yaffa::RunWith<Options> for HbApp {
         use Command::*;
 
         match opts.cmd {
-            Develop { cmd } => develop::develop(&cmd),
+            NixDevelop { cmd } => develop::develop(&cmd),
             Hack(opts) => hack::run(opts),
             Search { regex } => search::search(&regex),
             Shcomp { shell } => shcomp::shcomp::<Options>(shell),
@@ -36,9 +36,9 @@ impl yaffa::RunWith<Options> for HbApp {
     }
 }
 
-/// Everything for homebase-nix.
+/// Everything for homebase.
 #[derive(Debug, Parser)]
-#[command(name = "homebase-nix", version)]
+#[command(name = "homebase", version)]
 struct Options {
     #[command(subcommand)]
     cmd: Command,
@@ -47,7 +47,7 @@ struct Options {
 #[derive(Debug, Subcommand)]
 enum Command {
     /// Wrap 'nix develop' shell w/ some homebase love
-    Develop {
+    NixDevelop {
         /// A command (and its arguments) to run inside the shell
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
         cmd: Vec<String>,
@@ -63,7 +63,7 @@ enum Command {
         regex: regex::Regex,
     },
 
-    /// Print a shell completion script, as in: eval "$(homebase-nix shcomp)"
+    /// Print a shell completion script, as in: eval "$(homebase shcomp)"
     Shcomp {
         /// The shell to generate completions for [default: detected from the parent process]
         shell: Option<clap_complete::Shell>,

@@ -1,4 +1,4 @@
-function homebase-prompt-bling
+function _homebase-prompt-bling
 {
   local status="$1"
 
@@ -39,16 +39,16 @@ function homebase-prompt-bling
 
   echo -e "${s_box}┖──┄┄┄┈┈${esc_off}"
 
-  homebase-if-zellij-rename-tab '-'
+  _homebase-if-zellij-rename-tab '-'
 }
 
-function homebase-debug-hook
+function _homebase-debug-hook
 {
   local sd='{{sd}}/bin/sd'
-  homebase-if-zellij-rename-tab "$(echo "$BASH_COMMAND" | "$sd" '(.{20}).+$' '$1...')"
+  _homebase-if-zellij-rename-tab "$(echo "$BASH_COMMAND" | "$sd" '(.{20}).+$' '$1...')"
 }
 
-function homebase-if-zellij-rename-tab
+function _homebase-if-zellij-rename-tab
 {
   # BUG? `zellij` is an uncaptured dependency in a circular dependency graph:
   # bashrc-dir -x-> zellij -> bashrc-dir
@@ -58,5 +58,5 @@ function homebase-if-zellij-rename-tab
   fi
 }
 
-export PS1='\n\n$(homebase-prompt-bling $?)\n\$ '
-trap 'homebase-debug-hook' DEBUG
+export PS1='\n\n$(_homebase-prompt-bling $?)\n\$ '
+trap '_homebase-debug-hook' DEBUG
