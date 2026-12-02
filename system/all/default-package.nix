@@ -30,7 +30,7 @@
     in
     {
       packages.default = symlinkSplice {
-        name = "homebase-nix";
+        name = "homebase";
         roots = map allOutputs otherPackages;
       };
     };

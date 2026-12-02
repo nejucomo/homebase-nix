@@ -11,10 +11,10 @@ export RUSTFLAGS='-D warnings'
 # export CARGO_INCREMENTAL='false'
 # export RUSTC_WRAPPER="$(which sccache)"
 
-# Enable `homebase-nix` bash completions. This uses a `PATH` lookup rather
+# Enable `homebase` bash completions. This uses a `PATH` lookup rather
 # than a nix store path because `hbrust` already depends on
 # `bashrc-dir`, so a direct reference would be a dependency cycle:
-if command -v homebase-nix > /dev/null
+if command -v homebase > /dev/null
 then
-  eval "$(homebase-nix shcomp bash)"
+  eval "$(homebase shcomp bash)"
 fi
