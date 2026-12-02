@@ -6,13 +6,8 @@ use clap::{Args, Subcommand};
 use crate::hack::Template;
 
 /// Generate new projects from templates
-#[derive(derive_more::Debug, Args)]
+#[derive(Debug, Args)]
 pub struct Options {
-    /// The [logging_options::StandardConsole] options
-    #[debug(skip)]
-    #[command(flatten)]
-    pub logging: logging_options::StandardConsole,
-
     #[allow(missing_docs)]
     #[command(subcommand)]
     pub cmd: Command,

@@ -9,6 +9,7 @@ mod shcomp;
 mod trace;
 
 use clap::{Parser, Subcommand};
+use logging_options::backend::Backend;
 
 fn main() -> yaffa::Result<()> {
     use yaffa::App as _;
@@ -27,6 +28,10 @@ impl yaffa::RunWith<Options> for HbApp {
     fn run_with(self, opts: Options) -> yaffa::Result<()> {
         use Command::*;
 
+        log::debug!("initializing logging");
+        env_logger::Logger::init_from_options(&opts.logging);
+        log::debug!("initialized logging for {:#?}", opts);
+
         match opts.cmd {
             NixDevelop { flake, cmd } => develop::develop(&flake, &cmd),
             Hack(opts) => hack::run(opts),
@@ -37,9 +42,14 @@ impl yaffa::RunWith<Options> for HbApp {
 }
 
 /// Everything for homebase.
-#[derive(Debug, Parser)]
+#[derive(derive_more::Debug, Parser)]
 #[command(name = "homebase", version)]
 struct Options {
+    /// The [logging_options::StandardConsole] options
+    #[debug(skip)]
+    #[command(flatten)]
+    logging: logging_options::StandardConsole,
+
     #[command(subcommand)]
     cmd: Command,
 }

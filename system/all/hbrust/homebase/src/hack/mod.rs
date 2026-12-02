@@ -6,8 +6,6 @@ mod template;
 use std::path::Path;
 use std::process::Command;
 
-use logging_options::backend::Backend;
-
 pub use self::options::Options;
 use self::template::Template;
 
@@ -17,10 +15,6 @@ pub const INIT_SCRIPT_PATH: &str = "homebase-init.sh";
 /// Run the `hack` subcommand
 pub fn run(opts: Options) -> yaffa::Result<()> {
     use self::options::{Command::*, NewOptions};
-
-    log::debug!("initializing logging");
-    env_logger::Logger::init_from_options(&opts.logging);
-    log::debug!("initialized logging for {:#?}", opts);
 
     match opts.cmd {
         ListTemplates => {
